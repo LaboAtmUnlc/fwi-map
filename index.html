@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peligro de Incendios (FWI)</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .map-wrapper {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      background-color: #2563eb;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: #4b5563;
+    }
+
+    .btn-secondary:hover {
+      background-color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Peligro de Incendios — Índice Meteorológico (FWI)</h1>
+    <p class="subtitle">Última actualización disponible</p>
+
+    <div class="map-wrapper">
+      <a href="./output/fwi_latest.png" target="_blank" rel="noopener">
+        <img id="fwi-map" src="fwi_latest.png" alt="Mapa de peligrosidad de incendios FWI" />
+      </a>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="fwi_latest.png" target="_blank" rel="noopener">Abrir en tamaño completo</a>
+      <a class="btn btn-secondary" href="fwi_latest.png" download="fwi_latest.png">Descargar PNG</a>
+    </div>
+  </div>
+
+  <script>
+    // Evita que el navegador muestre una versión vieja en caché cuando reemplazás fwi_latest.png
+    const img = document.getElementById("fwi-map");
+    img.src = `fwi_latest.png?t=${Date.now()}`;
+  </script>
+</body>
+</html>
