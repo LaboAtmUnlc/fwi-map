@@ -107,20 +107,20 @@
 
     <div class="map-wrapper">
       <a href="./output/fwi_latest.png" target="_blank" rel="noopener">
-        <img id="fwi-map" src="fwi_latest.png" alt="Mapa de peligrosidad de incendios FWI" />
+        <img id="fwi-map" src="output/fwi_latest.png" alt="Mapa de peligrosidad de incendios FWI" />
       </a>
     </div>
 
     <div class="actions">
-      <a class="btn" href="fwi_latest.png" target="_blank" rel="noopener">Abrir en tamaño completo</a>
-      <a class="btn btn-secondary" href="fwi_latest.png" download="fwi_latest.png">Descargar PNG</a>
+      <a class="btn" href="output/fwi_latest.png" target="_blank" rel="noopener">Abrir en tamaño completo</a>
+      <a class="btn btn-secondary" href="output/fwi_latest.png" download="fwi_latest.png">Descargar PNG</a>
     </div>
   </div>
 
   <script>
     // Evita que el navegador muestre una versión vieja en caché cuando reemplazás fwi_latest.png
     const img = document.getElementById("fwi-map");
-    img.src = `fwi_latest.png?t=${Date.now()}`;
+    img.src = `output/fwi_latest.png?t=${Date.now()}`;
   </script>
 </body>
 </html>
